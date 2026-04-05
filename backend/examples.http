@@ -1,0 +1,60 @@
+### Health
+GET http://localhost:5000/health
+
+### Register
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jane Customer",
+  "email": "jane@example.com",
+  "password": "Secret123"
+}
+
+### Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "Admin@123"
+}
+
+### Products
+GET http://localhost:5000/api/products?page=1&limit=12&search=headphones
+
+### Product Details
+GET http://localhost:5000/api/products/{{productId}}
+
+### Add To Cart
+POST http://localhost:5000/api/cart
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "product_id": "{{productId}}",
+  "quantity": 1
+}
+
+### Checkout
+POST http://localhost:5000/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "payment_method": "mock"
+}
+
+### Admin - Create Product
+POST http://localhost:5000/api/admin/products
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "New Product",
+  "description": "A great new product",
+  "price": 49.99,
+  "category": "Accessories",
+  "stock": 25,
+  "image_url": "https://example.com/image.jpg"
+}
